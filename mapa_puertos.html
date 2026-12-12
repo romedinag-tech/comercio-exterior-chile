@@ -575,7 +575,7 @@ button:focus-visible,input:focus-visible,.it:focus-visible,[tabindex]:focus-visi
 
 <footer id="foot"></footer>
 
-<script src="data_bundle.js?v=0e4178b35b"></script>
+<script src="data_bundle.js?v=5e263cf587"></script>
 <script>
 if(window.Chart){
   Chart.defaults.font.family="'Inter',system-ui,sans-serif";
@@ -1573,7 +1573,8 @@ document.getElementById('foot').innerHTML=
  `<b>Fuente:</b> Servicio Nacional de Aduanas — microdatos DUS (exportaciones) y DIN (importaciones) ${D.meta.anio}; clasificador 2022 v2.0 y tablas de códigos (Anexo 51). Elaboración propia. Coordenadas: referencia geográfica pública. `+
  `<b>Cuadre:</b> suma FOB por punto = ${fmtUSD(cu.suma_fob_puntos)} (${cu.exp_cobertura_pct}% del total nacional); suma CIF = ${fmtUSD(cu.suma_cif_puntos)} (${cu.imp_cobertura_pct}%). `+
  `El área de influencia de importación usa la aduana de nacionalización (no destino final). `+
- `<b style="color:var(--cop)">build 2026-09-07 13:43 · 0e4178</b>`;
+ `Importación 2025 a 12 meses; diciembre no incluye courier ni otras operaciones menores (1,7 % del valor en los demás meses). `+
+ `<b style="color:var(--cop)">build 2026-12-12 14:19 · 5e263c</b>`;
 
 // orden del menu de puntos
 document.querySelectorAll('#sbSort button').forEach(b=>b.onclick=()=>{

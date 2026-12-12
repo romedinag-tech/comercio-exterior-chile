@@ -575,7 +575,7 @@ button:focus-visible,input:focus-visible,.it:focus-visible,[tabindex]:focus-visi
 
 <footer id="foot"></footer>
 
-<script src="data_bundle.js?v=5e263cf587"></script>
+<script src="data_bundle.js?v=eaaa96bad4"></script>
 <script>
 if(window.Chart){
   Chart.defaults.font.family="'Inter',system-ui,sans-serif";
@@ -1034,7 +1034,7 @@ function renderLegend(){
       +'<div class="row muted" style="margin-top:5px">Tamaño ∝ comercio total</div>';
   } else if(state.view==='influencia'){
     el.innerHTML='<b>Área de influencia</b>'+
-      `<div class="row"><span class="dot" style="background:${EXP}"></span>Origen de exportación (real)</div>`+
+      `<div class="row"><span class="dot" style="background:${EXP}"></span>Origen de exportación (región declarada)</div>`+
       `<div class="row"><span class="dot" style="background:${IMP}"></span>Nacionalización import (aduana)</div>`+
       `<div class="row muted">Relleno = % ${state.metric==='imp'?'nacionalización import':'origen export'} por región</div>`;
   } else {
@@ -1457,7 +1457,7 @@ function renderInfluencia(body,p){
               : 'Puntos de transferencia por los que <b>sale</b> la carga exportada que se origina en esta región.')
            : (dir==='imp'
               ? 'Región donde se <b>nacionaliza</b> la carga importada por este punto (aduana de tramitación). <b>No</b> es el destino de consumo final: el microdato DIN no lo registra.'
-              : 'Región del país <b>de donde proviene</b> la carga exportada por este punto (dato real, COD_REGION_ORIGEN).'))
+              : 'Región del país <b>de donde proviene</b> la carga exportada por este punto (región declarada ante Aduanas; en celulosa y madera de abril a diciembre de 2025 se corrigió una declaración errónea).'))
         : (dir==='imp' ? 'Países desde donde se importa la carga que ingresa por este punto.' : 'Países a donde se exporta la carga que sale por este punto.')}</div>
    </div>`;
   state.metric = dir;
@@ -1574,7 +1574,8 @@ document.getElementById('foot').innerHTML=
  `<b>Cuadre:</b> suma FOB por punto = ${fmtUSD(cu.suma_fob_puntos)} (${cu.exp_cobertura_pct}% del total nacional); suma CIF = ${fmtUSD(cu.suma_cif_puntos)} (${cu.imp_cobertura_pct}%). `+
  `El área de influencia de importación usa la aduana de nacionalización (no destino final). `+
  `Importación 2025 a 12 meses; diciembre no incluye courier ni otras operaciones menores (1,7 % del valor en los demás meses). `+
- `<b style="color:var(--cop)">build 2026-12-12 14:19 · 5e263c</b>`;
+ `Origen regional de celulosa y madera corregido de abril a diciembre de 2025: parte de las declaraciones traía una región equivocada. `+
+ `<b style="color:var(--cop)">build 2026-12-12 17:27 · eaaa96</b>`;
 
 // orden del menu de puntos
 document.querySelectorAll('#sbSort button').forEach(b=>b.onclick=()=>{

@@ -575,7 +575,7 @@ button:focus-visible,input:focus-visible,.it:focus-visible,[tabindex]:focus-visi
 
 <footer id="foot"></footer>
 
-<script src="data_bundle.js?v=eaaa96bad4"></script>
+<script src="data_bundle.js?v=c4f39efe21"></script>
 <script>
 if(window.Chart){
   Chart.defaults.font.family="'Inter',system-ui,sans-serif";
@@ -1133,7 +1133,7 @@ function renderMapInfo(){
   const p=state.sel, pr=prodPrincipal(p);
   document.getElementById('mapinfo').innerHTML=
     `<div class="mi-n">${p.nombre}</div>`+
-    `<div class="mi-r">${p.cod===0?'Chile · todos los puntos':p.tipo+(p.lat!=null?' · '+macrozona(p.lat):'')}</div>`+
+    `<div class="mi-r">${p.cod===0?'Chile · todos los puntos':p.tipo+(p.lat!=null?' · '+macrozona(p.lat):p.cod===997?' · varios lugares, sin ubicación en el mapa':'')}</div>`+
     `<div>${pr.exp?`<span class="tag exp">Exporta: ${pr.exp}</span>`:''}${pr.imp?`<span class="tag imp">Importa: ${pr.imp}</span>`:''}</div>`;
 }
 
@@ -1151,7 +1151,7 @@ function renderSidebar(){
   });
   const el=document.getElementById('sblist'); el.innerHTML='';
   tipos.forEach(t=>{
-    const pts=PUNTOS.filter(p=>p.tipo===t && p.lat!=null).sort(SB_SORTERS[state.sbSort||'demanda']);
+    const pts=PUNTOS.filter(p=>p.tipo===t).sort(SB_SORTERS[state.sbSort||'demanda']);
     const g=pts[0].grupo, col=GCOL[g];
     const grp=document.createElement('div'); grp.className='grp';
     grp.innerHTML=`<div class="gh"><span class="lic" style="background:${col}">${GLYPHS[glyphKey(t)](col)}</span>${t}<span class="cnt num">${pts.length}</span><span class="car">▾</span></div>
@@ -1199,7 +1199,7 @@ function renderPanel(){
   document.getElementById('pReg').textContent = p.cod===0?'Chile · todos los puntos':
      p.grupo==='region'?'Análisis territorial por región':
      p.multi?p.tipo:
-     (p.lat!=null?macrozona(p.lat):'')+(p.via_dom?' · vía dominante '+p.via_dom:'');
+     [p.lat!=null?macrozona(p.lat):'',p.via_dom?'vía dominante '+p.via_dom:''].filter(Boolean).join(' · ');
   document.getElementById('kExp').textContent=fmtUSD(p.exp_fob);
   document.getElementById('kImp').textContent=fmtUSD(p.imp_cif);
   document.getElementById('kTot').textContent=fmtUSD(p.total);
@@ -1386,12 +1386,12 @@ function renderTend(body,p){
 function renderComparar(body){
   if(state.cmp.size===0){ [PUNTOS[0],PUNTOS[1],PUNTOS[2]].forEach(p=>p&&state.cmp.add(p.cod)); }
   const sumT=t=>PUNTOS.filter(p=>p.tipo===t).reduce((s,p)=>s+p.total,0);
-  const tipos=[...new Set(PUNTOS.filter(p=>p.lat!=null).map(p=>p.tipo))].sort((a,b)=>sumT(b)-sumT(a));
+  const tipos=[...new Set(PUNTOS.map(p=>p.tipo))].sort((a,b)=>sumT(b)-sumT(a));
   if(!state.cmpOpen){ state.cmpOpen=new Set(
       tipos.filter(t=>PUNTOS.some(p=>p.tipo===t&&state.cmp.has(p.cod)))); }
   const selBox=`<div class="card"><h3>Puntos a comparar · máx 5</h3>
     <div class="muted" style="margin-bottom:8px">Despliega un tipo de punto y elige sus terminales.</div>`+tipos.map(t=>{
-      const pts=PUNTOS.filter(p=>p.tipo===t&&p.lat!=null).sort((a,b)=>b.total-a.total);
+      const pts=PUNTOS.filter(p=>p.tipo===t).sort((a,b)=>b.total-a.total);
       const col=GCOL[pts[0].grupo];
       const nSel=pts.filter(p=>state.cmp.has(p.cod)).length;
       const open=state.cmpOpen.has(t);
@@ -1575,7 +1575,7 @@ document.getElementById('foot').innerHTML=
  `El área de influencia de importación usa la aduana de nacionalización (no destino final). `+
  `Importación 2025 a 12 meses; diciembre no incluye courier ni otras operaciones menores (1,7 % del valor en los demás meses). `+
  `Origen regional de celulosa y madera corregido de abril a diciembre de 2025: parte de las declaraciones traía una región equivocada. `+
- `<b style="color:var(--cop)">build 2026-12-12 17:27 · eaaa96</b>`;
+ `<b style="color:var(--cop)">build 2026-12-12 21:42 · c4f39e</b>`;
 
 // orden del menu de puntos
 document.querySelectorAll('#sbSort button').forEach(b=>b.onclick=()=>{
